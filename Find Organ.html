@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Organ Availability - Organ Donation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f4f4f4;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .search-container {
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 600px;
+        }
+
+        .search-container h2 {
+            text-align: center;
+            color: #6d0a30;
+            margin-bottom: 20px;
+        }
+
+        .search-container form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .search-container label {
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .search-container input[type="text"],
+        .search-container select {
+            padding: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-family: 'Poppins', sans-serif;
+            width: 100%;
+        }
+
+        .search-container input[type="submit"] {
+            background-color: #6d0a30;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+            font-size: 1em;
+        }
+
+        .search-container input[type="submit"]:hover {
+            background-color: #981648;
+        }
+
+        .results-container {
+            margin-top: 20px;
+        }
+
+        .results-container table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        .results-container th,
+        .results-container td {
+            padding: 10px;
+            border: 1px solid #ccc;
+            text-align: left;
+        }
+
+        .results-container th {
+            background-color: #6d0a30;
+            color: white;
+        }
+
+        @media (max-width: 480px) {
+            .search-container {
+                padding: 20px;
+                margin: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="search-container">
+    <h2>Find Organ Availability</h2>
+    <form id="searchForm">
+        <label for="organ">Select Organ:</label>
+        <select id="organ" name="organ" required>
+            <option value="">Select an organ</option>
+            <option value="Kidney">Kidney</option>
+            <option value="Liver">Liver</option>
+            <option value="Heart">Heart</option>
+            <option value="Lung">Lung</option>
+            <option value="Pancreas">Pancreas</option>
+            <option value="Intestine">Intestine</option>
+            <option value="Eyes">Eyes</option>
+        </select>
+
+        <input type="submit" value="Search">
+    </form>
+
+    <div class="results-container" id="resultsContainer">
+        <!-- Results will be displayed here -->
+    </div>
+</div>
+
+<script>
+    document.getElementById('searchForm').addEventListener('submit', async function(event) {
+        event.preventDefault();  // Prevent form submission
+        
+        const organType = document.getElementById('organ').value;
+
+        try {
+            const response = await fetch(`http://localhost:5000/api/organs?organ=${organType}`);
+            const result = await response.json();
+
+            const resultsContainer = document.getElementById('resultsContainer');
+            resultsContainer.innerHTML = ''; // Clear previous results
+
+            if (response.ok) {
+                let table = '<table>';
+                table += '<tr><th>ID</th><th>Organ Type</th><th>Donor ID</th></tr>';
+                
+                result.forEach(organ => {
+                    table += `<tr>
+                        <td>${organ.Organ_ID}</td>
+                        <td>${organ.Organ_name}</td>
+                        <td>${organ.Donor_ID}</td>
+                    </tr>`;
+                });
+
+                table += '</table>';
+                resultsContainer.innerHTML = table;
+            } else {
+                resultsContainer.innerHTML = `<p>${result.message || result.error}</p>`;
+            }
+        } catch (error) {
+            console.error('Error:', error);
+            document.getElementById('resultsContainer').innerHTML = '<p>An error occurred while searching for organs.</p>';
+        }
+    });
+</script>
+
+</body>
+</html>

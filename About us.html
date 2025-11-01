@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Organ Donation</title>
+    <!-- Import Poppins Font from Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        /* Apply Poppins font to the entire document */
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: ghostwhite; /* Cover the entire viewport */
+            color: #333;
+        }
+        header {
+            background-color: #530825;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        nav {
+            background-color: #6d0a30; /* Blood red */
+            padding: 10px 20px;
+            display: flex;
+            justify-content: flex-end; /* Push navigation to the right */
+            align-items: center;
+        }
+        nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+        nav a:hover {
+            color: #f0b041; /* Golden color on hover */
+            transform: scale(1.1); /* Slight zoom effect */
+        }
+        nav button {
+            background-color: #981648; /* Darker blood red */
+            color: white;
+            margin-left: 10px;
+            border: none;
+            border-radius: 5px;
+            padding: 10px 15px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+        nav button:hover {
+            background-color: #3e0219; /* Darker on hover */
+            transform: scale(1.1);
+        }
+        /* Container for description */
+        .container {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            margin: 20px;
+            padding: 20px;
+            border-radius: 8px;
+            max-width: 90%; /* Increased container width */
+        }
+        .container img {
+            width: 45%; /* Increased image width */
+            margin-right: 20px;
+            border-radius: 8px;
+        }
+        .description {
+            width: 55%; /* Adjusted text area width */
+            text-align: left;
+        }
+        .description h2 {
+            color: #981648;
+            font-size: 2em; /* Increased heading size */
+            margin-bottom: 10px;
+        }
+        /* Button for Check Organ Availability */
+        .check-availability {
+            background-color: #000000;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 10px 15px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+            margin-top: 15px;
+            text-align: center;
+        }
+        .check-availability:hover {
+            background-color: #026a6c; /* Darker on hover */
+        }
+        /* Box styling for sections */
+        .section-box {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border: 1px solid #ddd;
+            margin-bottom: 20px;
+        }
+        section {
+            margin: 20px;
+        }
+        footer {
+            background-color: #981648; /* Darker footer to match theme */
+            color: white;
+            text-align: center;
+            padding: 20px;
+            position: relative;
+            width: 100%;
+            margin-top: 20px;
+        }
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column; /* Stack items vertically on smaller screens */
+                align-items: flex-start;
+            }
+            .container img {
+                width: 100%; /* Full width for image on small screens */
+                margin: 0 0 15px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Organ Donation Saves Lives</h1>
+    <p>Be a hero. Give the gift of life.</p>
+</header>
+    
+<nav>
+    <a href="Home.html">Home</a>
+    <a href="About us.html">About Us</a>
+    <a href="Find Organ.html">Find Organ</a>
+    <a href="Sign Up as a Donor.html">Sign up as a Donor</a>
+    <a href="Register.html">Register Now</a>
+    <a href="Login.html"><button>Login</button></a>
+</nav>
+
+<div class="container">
+    <img src="Images/organ-transplant-myths.jpg" alt="Organ Donation" /> <!-- Replace with your image URL -->
+    <div class="description">
+        <h2><b>Save Life by Donating Organs</b></h2>
+        <p>At Dhanvantari, we are dedicated to saving lives through the power of organ and tissue donation. Our mission is to raise awareness about the critical need for organ donors and to provide a platform that connects willing donors with those waiting for life-saving transplants.</p>
+        <p>Founded on the belief that one person can make a difference, we work tirelessly to educate communities, break down misconceptions, and make the organ donation process as seamless and accessible as possible. Every day, countless individuals wait in hope for a second chance at life, and through our efforts, we aim to reduce that wait.</p>
+        <p>By registering as an organ donor, you have the power to give the ultimate gift: the gift of life. Join us in our mission to save lives and bring hope to those in need.</p>
+        <button class="check-availability">Check Organ Availability</button>
+    </div>
+</div>
+
+<!-- Boxed Our Mission Section -->
+<section id="mission" class="section-box">
+    <h2>Our Mission</h2>
+    <p>At Dhanvantari, our aim is to change the future of organ transportation in this industry. The aim of our company is to preserve human lives through offering fast, dependable, and revolutionary approaches to transporting organs. Our goal is to improve the outcomes of donors and recipients by providing better logistics for organ donation and transplantation, using state-of-the-art technology and dedication. Let us unite our efforts to change the world organ by organ.</p>
+</section>
+
+<!-- Boxed Contact Us Section -->
+<section id="contact" class="section-box">
+    <h2>Contact Us</h2>
+    <p>If you have any questions about organ donation, feel free to contact us.</p>
+    <p>Email: info@organdonation.com</p>
+    <p>Phone: +1 234 567 890</p>
+</section>
+
+
+
+</body>
+</html>

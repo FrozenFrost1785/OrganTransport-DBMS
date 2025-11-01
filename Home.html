@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Organ Donation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: ghostwhite;
+            color: #333;
+        }
+
+        header {
+            background-color: #530825;
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin: 0;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            margin-top: 10px;
+        }
+
+        nav {
+            background-color: #6d0a30;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+        }
+
+        nav a {
+            color: white;
+            margin: 0 20px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #f0b041;
+            transform: scale(1.1);
+            /* Slight zoom effect on hover */
+        }
+
+        nav button {
+            background-color: #981648;
+            color: white;
+            margin-left: 20px;
+            border: none;
+            border-radius: 5px;
+            padding: 10px 20px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        nav button:hover {
+            background-color: #3e0219;
+            transform: scale(1.1);
+            /* Slight zoom effect on hover */
+        }
+
+        .content-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin: 40px auto;
+            padding: 30px;
+            max-width: 1200px;
+        }
+
+        .image-section img {
+            max-width: 80%; /* Adjusted image size */
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .text-section {
+            width: 50%; /* Specify the width of the text section */
+            display: flex;
+            flex-direction: column; /* Stack children vertically */
+            justify-content: center; /* Center content vertically */
+        }
+
+        .empty-section {
+            background-color: #f4f4f4;
+            width: 50%;
+            height: 300px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        section {
+            margin: 40px auto;
+            padding: 30px;
+            max-width: 1000px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        section h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: #530825;
+        }
+
+        section p,
+        section ul {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #555;
+        }
+
+        ul {
+            list-style-type: disc;
+            padding-left: 20px;
+        }
+
+        footer {
+            background-color: #6d0a30;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            position: relative;
+            bottom: 0;
+            width: 100%;
+        }
+
+        footer p {
+            margin: 0;
+            font-size: 1rem;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .content-wrapper {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .empty-section,
+            .image-section {
+                width: 100%;
+                height: auto;
+            }
+
+            .image-section img {
+                height: auto;
+                margin-bottom: 20px;
+            }
+
+            nav {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            nav a,
+            nav button {
+                margin: 5px 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Organ Donation Saves Lives</h1>
+    <p>Be a hero. Give the gift of life.</p>
+</header>
+
+<nav>
+    <a href="Home.html">Home</a>
+    <a href="About us.html">About Us</a>
+    <a href="Find Organ.html">Find Organ</a>
+    <a href="Sign Up as a Donor.html">Sign up as a Donor</a>
+    <a href="Register.html">Register Now</a>
+    <a href="Login.html"><button>Login</button></a>
+</nav>
+
+<!-- Image section first, empty section second -->
+<div class="content-wrapper">
+    <div class="image-section">
+        <img src="Images/heart.jpg" alt="Organ Donation"> <!-- Replace with your image URL -->
+    </div>
+    <div class="text-section">
+        <h2>Save Life By Donating Organs</h2>
+        <p>Organ donation is a profound act of kindness that saves lives. By donating your organs, you can give a second chance to those in desperate need of transplants. Every donor has the potential to save up to eight lives and improve the quality of life for many more.</p>
+    </div>
+</div>
+
+<section id="mission">
+    <h2>Our Mission</h2>
+    <p>We are committed to raising awareness about organ donation and encouraging people to become donors. Our mission is to save lives by promoting organ and tissue donation through education, advocacy, and compassionate outreach.</p>
+</section>
+
+<section id="info">
+    <h2>Why Donate Organs?</h2>
+    <ul>
+        <li>One organ donor can save up to eight lives.</li>
+        <li>Thousands of people are waiting for life-saving organ transplants.</li>
+        <li>Your generosity can make a world of difference.</li>
+    </ul>
+</section>
+
+
+</body>
+</html>
